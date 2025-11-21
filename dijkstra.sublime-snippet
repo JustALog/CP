@@ -1,0 +1,30 @@
+<snippet>
+	<content><![CDATA[
+void dijkstra(int s, long long dist[]) {
+    for (int i = 1; i <= n; i++) dist[i] = INF;
+    priority_queue<pli, vector<pli>, greater<pli> > pq;
+    dist[s] = 0;
+    pq.push({0LL, s});
+
+    while (pq.size()) {
+        pli top = pq.top(); pq.pop();
+        long long d = top.fi;
+        int v = top.se;
+        if (d != dist[v]) continue;
+        for (pli it : g[v]) {
+            int to = it.fi;
+            int w = it.se;
+            if (dist[to] > dist[v] + (long long)w) {
+                dist[to] = dist[v] + (long long)w;
+                pq.push({dist[to], to});
+            }
+        }
+    }
+}
+
+]]></content>
+	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
+	<tabTrigger>dijkstra</tabTrigger>
+	<!-- Optional: Set a scope to limit where the snippet will trigger -->
+	<!-- <scope>source.python</scope> -->
+</snippet>

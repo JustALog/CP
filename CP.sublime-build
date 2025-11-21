@@ -1,0 +1,34 @@
+{
+    "cmd": ["g++.exe", "-std=c++17", "${file}",
+            "-o", "${file_base_name}.exe",
+            "&&", "${file_base_name}.exe<main.inp>main.log"],
+    "shell":true,
+    "working_dir":"$file_path",
+    "selector":"source.cpp",
+    "variants":[
+        {
+            "name":"Cpp without log",
+            "cmd": ["g++.exe", "-std=c++17", "${file}",
+            "-o", "${file_base_name}.exe",
+            "&&", "${file_base_name}.exe<main.inp"],
+            "selector":"source.cpp",    
+            "shell":true,
+            "working_dir":"$file_path",
+        },
+        {
+            "name": "Python",
+            "cmd": ["python", "-m", "${file_base_name}","<main.inp",">main.log"],
+            "selector":"source.py",
+            "shell":true,
+            "working_dir":"$file_path"
+        },
+        {
+            "name": "Python without input",
+            "cmd": ["python", "-m", "${file_base_name}.py"],
+            "shell":true,
+            "working_dir":"$file_path",
+            "selector":"source.py"
+        }
+        
+    ]
+}
